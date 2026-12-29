@@ -369,103 +369,87 @@ menuToggle.style.transform="rotate(0deg)";
     });
 
 }
-/*=========================================
-        EMAILJS CONTACT FORM
-=========================================*/
 
-// Initialize EmailJS
-emailjs.init({
-    publicKey: "TGmjQ2I7YWrcF5Sh4",
-});
-
-const contactForm = document.getElementById("contactForm");
-
-if (contactForm) {
-
-    contactForm.addEventListener("submit", function (e) {
-
-        e.preventDefault();
-
-        emailjs.sendForm(
-            "mrchai_service",
-            "template_l2ki7jp",
-            this
-        )
-
-        .then(function () {
-
-            alert("✅ Thank you! Your message has been sent successfully.");
-
-            contactForm.reset();
-
-        })
-
-        .catch(function (error) {
-
-            console.error(error);
-
-            alert("❌ Failed to send message. Please try again.");
-
-        });
-
-    });
-
-}
 /*=========================================
         MENU CATEGORY FILTER
 =========================================*/
 
-window.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
 
-    if (!window.location.pathname.endsWith("menu.html")) return;
+    // Run only on the menu page
+    if (!document.body.classList.contains("menu-page")) {
+        return;
+    }
 
+    // Read the selected category from the URL
     const params = new URLSearchParams(window.location.search);
 
-    const category = params.get("category");
+    let category = params.get("category") || "all";
 
+    // Available menu categories
+    const categories = ["tea", "milkshakes", "snacks"];
+
+    // Handle invalid category values
+    if (!categories.includes(category)) {
+        category = "all";
+    }
+
+    // Select the menu hero
     const hero = document.getElementById("menuHero");
 
-    const tea = document.getElementById("tea");
-
-    const milk = document.getElementById("milkshakes");
-
-    const snacks = document.getElementById("snacks");
-
-    if(!category){
-
-        return;
-
+    // Show or hide the hero
+    if (hero) {
+        hero.classList.toggle(
+            "hidden-category",
+            category !== "all"
+        );
     }
 
-    if(hero){
+    // Adjust spacing when one category is selected
+    document.body.classList.toggle(
+        "category-selected",
+        category !== "all"
+    );
 
-        hero.classList.add("hidden-category");
+    // Show only the selected food category
+    categories.forEach(function (item) {
 
-    }
+        const section = document.getElementById(item);
 
-    tea.classList.remove("hidden-category");
-    milk.classList.remove("hidden-category");
-    snacks.classList.remove("hidden-category");
+        if (section) {
 
-    if(category==="tea"){
+            const hideSection =
+                category !== "all" && category !== item;
 
-        milk.classList.add("hidden-category");
-        snacks.classList.add("hidden-category");
+            section.classList.toggle(
+                "hidden-category",
+                hideSection
+            );
 
-    }
+            section.hidden = hideSection;
 
-    if(category==="milkshakes"){
+        }
 
-        tea.classList.add("hidden-category");
-        snacks.classList.add("hidden-category");
+    });
 
-    }
+    // Highlight the selected category button
+    const filterButtons = document.querySelectorAll(
+        ".menu-filter .filter-btn"
+    );
 
-    if(category==="snacks"){
+    filterButtons.forEach(function (button) {
 
-        tea.classList.add("hidden-category");
-        milk.classList.add("hidden-category");
+        const isActive =
+            button.dataset.category === category;
 
-    }
+        button.classList.toggle("active", isActive);
+
+        if (isActive) {
+            button.setAttribute("aria-current", "page");
+        } else {
+            button.removeAttribute("aria-current");
+        }
+
+    });
 
 });

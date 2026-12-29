@@ -26,7 +26,7 @@ href="https://mrahul1825.github.io/mr-chai-kb/menu.html">
 
 </head>
 
-<body>
+<body class="menu-page">
 
     <!-- ================= NAVIGATION ================= -->
 
@@ -69,27 +69,32 @@ href="https://mrahul1825.github.io/mr-chai-kb/menu.html">
         </div>
 
     </section>
-   <!-- ================= MENU CATEGORIES ================= -->
 
-<section class="menu-tabs">
+    <!-- ================= CATEGORY BUTTONS ================= -->
 
-    <a href="menu.html?category=tea" class="menu-tab">
-        🍵 Tea
+<div class="menu-filter">
+
+    <a href="menu.html" class="filter-btn" data-category="all">
+        All Menu
     </a>
 
-    <a href="menu.html?category=milkshakes" class="menu-tab">
-        🥤 Milkshakes
+    <a href="menu.html?category=tea" class="filter-btn" data-category="tea">
+        Chai
     </a>
 
-    <a href="menu.html?category=snacks" class="menu-tab">
-        🍟 Snacks
+    <a href="menu.html?category=milkshakes" class="filter-btn" data-category="milkshakes">
+        Milkshakes
     </a>
 
-</section>
+    <a href="menu.html?category=snacks" class="filter-btn" data-category="snacks">
+        Snacks
+    </a>
 
+</div>
+  
    <!-- ================= TEA VARIETIES ================= -->
 
-<section id="tea" class="menu">
+<section id="tea" class="menu menu-category">
 
     <h2>Tea Varieties</h2>
 

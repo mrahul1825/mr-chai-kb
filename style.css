@@ -2747,3 +2747,92 @@ footer hr{
     transform:translateY(-4px);
 
 }
+/*====================================================
+                MENU CATEGORY FILTER
+====================================================*/
+
+/* Category Button Container */
+
+.menu-page .menu-filter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 35px 5%;
+    background: #0F0F0F;
+}
+
+/* Category Buttons */
+
+.menu-page .filter-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #1D1D1D;
+    color: #D4AF37;
+    border: 2px solid #D4AF37;
+    border-radius: 35px;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+/* Button Hover Effect */
+
+.menu-page .filter-btn:hover {
+    background: #D4AF37;
+    color: #000000;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Selected Category Button */
+
+.menu-page .filter-btn.active {
+    background: #D4AF37;
+    color: #000000;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Hide Unselected Categories */
+
+.menu-page .hidden-category,
+.menu-page [hidden] {
+    display: none !important;
+}
+
+/* Spacing When a Single Category Is Selected */
+
+.menu-page.category-selected .menu-filter {
+    padding-top: 125px;
+}
+
+.menu-page.category-selected .menu-category {
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+/* Mobile Responsive Category Buttons */
+
+@media (max-width: 768px) {
+    .menu-page .menu-filter {
+        gap: 12px;
+        padding: 25px 15px;
+    }
+
+    .menu-page .filter-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .menu-page.category-selected .menu-filter {
+        padding-top: 110px;
+    }
+
+    .menu-page.category-selected .menu-category {
+        padding-top: 30px;
+        padding-bottom: 50px;
+    }
+}
