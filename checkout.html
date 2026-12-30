@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | MR. CHAI</title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="checkout-page">
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header>
+        <nav>
+
+            <div class="logo">
+                <img src="images/logo.png" alt="Mr. Chai Logo">
+                <span>MR. CHAI</span>
+            </div>
+
+            <div class="menu-toggle" id="menuToggle">☰</div>
+
+            <ul id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+
+                <li>
+                    <a href="cart.html" class="cart-link"
+                        aria-label="Shopping cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- ================= CHECKOUT SECTION ================= -->
+
+    <main class="checkout-section">
+
+        <h1 class="section-title">Checkout</h1>
+
+        <div class="checkout-container">
+
+            <!-- Customer Details -->
+
+            <div class="checkout-form-card">
+
+                <h2>Customer Details</h2>
+
+                <form id="checkoutForm" method="post">
+<!-- ================= ORDER TYPE ================= -->
+
+<div class="order-type-section">
+
+    <h3>Select Order Type</h3>
+
+    <div class="order-type-options">
+
+        <!-- Home Delivery -->
+
+        <label class="order-type-option">
+
+            <input
+                type="radio"
+                name="orderType"
+                id="deliveryOption"
+                value="delivery"
+                checked>
+
+            <i class="fa-solid fa-motorcycle"></i>
+
+            <span>Home Delivery</span>
+
+        </label>
+
+        <!-- Self Pickup -->
+
+        <label class="order-type-option">
+
+            <input
+                type="radio"
+                name="orderType"
+                id="pickupOption"
+                value="pickup">
+
+            <i class="fa-solid fa-store"></i>
+
+            <span>Self-Pickup</span>
+
+        </label>
+
+    </div>
+
+</div>
+                    <label for="customerName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+
+                    <label for="customerPhone">Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        placeholder="Enter 10-digit mobile number"
+                        autocomplete="tel-national"
+                        inputmode="numeric"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required>
+
+                    <!-- ================= DELIVERY DETAILS ================= -->
+
+<div id="deliveryDetails">
+
+    <label for="customerAddress">
+        Delivery Address
+    </label>
+
+    <textarea
+        id="customerAddress"
+        rows="4"
+        placeholder="House number, street and area"
+        autocomplete="street-address"
+        required></textarea>
+
+    <label for="customerLandmark">
+        Landmark (Optional)
+    </label>
+
+    <input
+        type="text"
+        id="customerLandmark"
+        placeholder="Nearby landmark">
+
+</div>
+
+<!-- ================= PICKUP DETAILS ================= -->
+
+<div id="pickupDetails" class="pickup-details" hidden>
+
+    <h3>
+        <i class="fa-solid fa-location-dot"></i>
+        Pickup Location
+    </h3>
+
+    <p>MR. CHAI</p>
+
+    <p>Penumuru Cross, Chittoor, Andhra Pradesh</p>
+
+    <p>Collection time will be confirmed by the owner.</p>
+
+    <a href="https://www.google.com/maps?q=13.261901,79.12083"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Get Directions
+
+    </a>
+
+</div>
+<!-- ================= PAYMENT METHOD ================= -->
+
+<div class="payment-section">
+
+    <h3>Select Payment Method</h3>
+
+    <div class="payment-options">
+
+        <!-- Cash Payment -->
+
+        <label class="payment-option">
+
+            <input
+                type="radio"
+                name="paymentMethod"
+                id="cashPayment"
+                value="cash"
+                checked
+                required>
+
+            <i class="fa-solid fa-money-bill-wave"></i>
+
+            <div class="payment-text">
+
+                <span>Cash Payment</span>
+
+                <small>Pay on delivery or pickup</small>
+
+            </div>
+
+        </label>
+
+        <!-- UPI Payment -->
+
+        <label class="payment-option">
+
+            <input
+                type="radio"
+                name="paymentMethod"
+                id="upiPayment"
+                value="upi">
+
+            <i class="fa-solid fa-mobile-screen-button"></i>
+
+            <div class="payment-text">
+
+                <span>UPI Payment</span>
+
+                <small>Pay on delivery or pickup using UPI</small>
+
+            </div>
+
+        </label>
+
+    </div>
+
+</div>
+<!-- ================= PLACE ORDER ================= -->
+
+<p class="checkout-order-note">
+
+    Your order details will be shared with MR. CHAI through
+    WhatsApp when you send the message. The owner will confirm
+    availability, final price and delivery or pickup time.
+
+</p>
+
+<button type="submit"
+    id="checkoutSubmit"
+    class="checkout-submit"
+    disabled>
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+    Place Order via WhatsApp
+
+</button>
+
+                    <p id="checkoutStatus" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+            <!-- Checkout Order Summary -->
+
+            <div class="checkout-summary">
+
+                <h2>Order Summary</h2>
+
+                <div id="checkoutItems"></div>
+
+                <hr>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="checkoutTotal">₹0</span>
+                </div>
+
+                <p class="delivery-note">
+                    Delivery charges will be confirmed by the owner.
+                </p>
+
+                <a href="cart.html" class="checkout-back">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Cart
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-box">
+                <h3>MR. CHAI</h3>
+                <p>
+                    Premium Chai, delicious milkshakes and tasty snacks
+                    served with quality and care.
+                </p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="menu.html">Menu</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact</h3>
+
+                <p>📍 Chittoor, Andhra Pradesh</p>
+
+                <p>
+                    📞
+                    <a href="tel:+919398164862">
+                        +91 9398164862
+                    </a>
+                </p>
+
+                <p>
+                    📧
+                    <a href="mailto:mrchaikbchandhu@email.com">
+                        mrchaikbchandhu@email.com
+                    </a>
+                </p>
+
+                <p>🕒 9:00 AM – 10:00 PM</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Follow Us</h3>
+
+                <div class="footer-social">
+
+                    <a href="https://www.instagram.com/"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://wa.me/919398164862"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="copyright">
+            © 2026 MR. CHAI | Designed by Rahul
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

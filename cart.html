@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | MR. CHAI</title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="cart-page">
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/logo.png" alt="Mr. Chai Logo">
+                <span>MR. CHAI</span>
+            </div>
+
+            <div class="menu-toggle" id="menuToggle">☰</div>
+
+            <ul id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+    <a href="cart.html" class="cart-link">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <span class="cart-count">0</span>
+
+    </a>
+</li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ================= SHOPPING CART ================= -->
+
+    <main class="cart-section">
+
+        <h1 class="section-title">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Your Shopping Cart
+        </h1>
+
+        <p id="cartStatus" class="cart-status">
+            Your cart is empty.
+        </p>
+
+        <div id="cartItems" class="cart-items"></div>
+       <!-- ================= ORDER SUMMARY ================= -->
+
+<section class="order-summary" id="orderSummary" hidden>
+
+    <h2>Order Summary</h2>
+
+    <div class="summary-row">
+        <span>Total Items</span>
+        <span id="totalItems">0</span>
+    </div>
+
+    <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotal">₹0</span>
+    </div>
+
+    <div class="summary-row">
+        <span>Delivery Charges</span>
+        <span>To be confirmed</span>
+    </div>
+
+    <hr>
+
+    <div class="summary-row grand-total">
+        <span>Order Total</span>
+        <span id="grandTotal">₹0</span>
+    </div>
+
+    <p class="delivery-note">
+        Total excludes any applicable delivery charges.
+    </p>
+
+    <!-- Proceed to Checkout Button -->
+
+    <a href="checkout.html" class="proceed-checkout">
+        Proceed to Checkout
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+</section>
+
+<!-- Continue Shopping Button -->
+
+<a href="menu.html" class="continue-shopping">
+    <i class="fa-solid fa-arrow-left"></i>
+    Continue Shopping
+</a>
+
+</main>
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <button id="backToTop" title="Back to Top">
+        ↑
+    </button>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        <div class="footer-grid">
+
+            <div class="footer-box">
+                <h3>MR. CHAI</h3>
+                <p>
+                    Premium Chai, delicious milkshakes and tasty snacks
+                    served with quality and care.
+                </p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="menu.html">Menu</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>📍 Chittoor, Andhra Pradesh</p>
+
+                <p>
+                    📞
+                    <a href="tel:+919398164862">
+                        +91 9398164862
+                    </a>
+                </p>
+
+                <p>
+                    📧
+                    <a href="mailto:mrchaikbchandhu@email.com">
+                        mrchaikbchandhu@email.com
+                    </a>
+                </p>
+
+                <p>🕒 9:00 AM – 10:00 PM</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Follow Us</h3>
+
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://wa.me/919398164862"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="copyright">
+            © 2026 MR. CHAI | Designed by Rahul
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
